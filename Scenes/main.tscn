@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://cf1gy62r8v2n8" path="res://Resouce Templates/WeaponData.gd" id="6_d1ilt"]
 [ext_resource type="Resource" uid="uid://djq6x5hp35qvg" path="res://Resources/Weapon_Pelter.tres" id="7_6iyac"]
 [ext_resource type="Texture2D" uid="uid://dwvwgkd4mht7o" path="res://Art/Castle.png" id="8_344ge"]
-[ext_resource type="Script" uid="uid://ckdrhbpqe3a7u" path="res://ArmorData.gd" id="8_fdnlq"]
+[ext_resource type="Script" uid="uid://ckdrhbpqe3a7u" path="res://Resouce Templates/ArmorData.gd" id="8_fdnlq"]
 [ext_resource type="Resource" uid="uid://w2lb3oft5ltl" path="res://Resources/Weapon_Boomer.tres" id="8_wsu2k"]
 [ext_resource type="Resource" uid="uid://cwlmuw0hj2wm5" path="res://Resources/Armor_Basic.tres" id="9_jkdf5"]
 [ext_resource type="Resource" uid="uid://0l7027kbd378" path="res://Resources/Armor_Beefy.tres" id="10_jkdf5"]
@@ -53,18 +53,19 @@ visible = false
 [node name="Path2D" type="Path2D" parent="Path" unique_id=794561615]
 curve = SubResource("Curve2D_8gbba")
 
-[node name="MainLabel" type="Label" parent="." unique_id=1887766465]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 48
-text = "test"
+[node name="Castle" type="Sprite2D" parent="." unique_id=544679766]
+position = Vector2(849.9999, 296)
+scale = Vector2(1.796875, 1.734375)
+texture = ExtResource("8_344ge")
 
-[node name="MoneyLabel" type="Label" parent="." unique_id=384140908]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=611783057]
+
+[node name="MoneyLabel" type="Label" parent="CanvasLayer" unique_id=384140908]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 1200.0
-offset_right = 1282.0
+offset_left = -80.0
+offset_right = 2.0
 offset_bottom = 67.0
 grow_horizontal = 0
 size_flags_horizontal = 3
@@ -72,12 +73,11 @@ theme_override_font_sizes/font_size = 48
 text = "$$$"
 horizontal_alignment = 2
 
-[node name="Castle" type="Sprite2D" parent="." unique_id=544679766]
-position = Vector2(849.9999, 296)
-scale = Vector2(1.796875, 1.734375)
-texture = ExtResource("8_344ge")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=611783057]
+[node name="MainLabel" type="Label" parent="CanvasLayer" unique_id=1887766465]
+offset_right = 89.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 48
+text = "test"
 
 [node name="MainUI" parent="CanvasLayer" unique_id=1417162993 instance=ExtResource("5_ynf5e")]
 

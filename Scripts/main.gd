@@ -8,8 +8,8 @@ var clicked_cell: Vector2i
 var rebuild_bp: TowerData
 
 @onready var ui_screen : MainUI = $CanvasLayer/MainUI
-@onready var main_label : Label= $MainLabel
-@onready var money_label : Label= $MoneyLabel
+@onready var main_label : Label= $CanvasLayer/MainLabel
+@onready var money_label : Label= $CanvasLayer/MoneyLabel
 @onready var grid : GameGrid = $Grid
 @onready var path : Path =$Path
 
@@ -80,6 +80,8 @@ func create_enemy()->void:
 	$Path/Path2D.add_child(enemyUnit)
 
 func build_tower(index: int)->void:
+	if grid.can_build(clicked_cell) and grid.get_type_at(clicked_cell) == GameGrid.occupant_type.RUBBLE:
+		grid.vacate(clicked_cell)
 	print("I'mma Bild A Towah![%d]" % index)
 	if index == 0 and rebuild_bp != null:
 		create_tower_from_catalog(clicked_cell, rebuild_bp)
@@ -89,12 +91,16 @@ func build_tower(index: int)->void:
 
 func create_tower_from_catalog(cell: Vector2i, blueprint: TowerData)->void:
 	var location:= grid.cell_to_world_v2i(cell)
+	if blueprint.get_cost() > money:
+		print("Insufficient resources")
+		# print to screen
+		return
+	if !grid.can_build(cell):
+		print("Can't Build Here")
+		return
 	var tower:= tower_scene.instantiate() as Tower
 	tower.initialize(blueprint.weapon, blueprint.armor)
-	
-	if tower.production_cost > money or not grid.occupy(cell,tower):
-		tower.free()
-		return
+	grid.occupy(cell, tower)
 	print("Created Tower, " + tower.print())
 	money -= tower.production_cost
 	update_money()
