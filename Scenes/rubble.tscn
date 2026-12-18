@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b7ndnwxo0esg5"]
+
+[ext_resource type="Script" uid="uid://bl2qmdo7k863" path="res://Scripts/rubble.gd" id="1_4lsn3"]
+[ext_resource type="Texture2D" uid="uid://xmm1asxih03p" path="res://Art/base_red.png" id="2_758ou"]
+[ext_resource type="Texture2D" uid="uid://nikc3kqs7bcs" path="res://Art/base_yellow.png" id="3_3tl7n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_344ge"]
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="rubble" type="CharacterBody2D" unique_id=578110168]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_4lsn3")
+red_base = ExtResource("2_758ou")
+yellow_base = ExtResource("3_3tl7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2086542411]
+texture = ExtResource("2_758ou")
+
+[node name="Label" type="Label" parent="." unique_id=1600515999]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 18.0
+offset_bottom = -9.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(5, 0)
+text = "SCRAP"
+label_settings = SubResource("LabelSettings_344ge")

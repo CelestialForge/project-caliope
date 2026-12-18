@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3 uid="uid://cwlmuw0hj2wm5"]
+
+[ext_resource type="Script" uid="uid://ckdrhbpqe3a7u" path="res://ArmorData.gd" id="1_kh0xx"]
+[ext_resource type="Texture2D" uid="uid://cb2no4dygydpu" path="res://Art/base_green.png" id="2_4r855"]
+
+[resource]
+script = ExtResource("1_kh0xx")
+display_name = "Basic"
+sprite = ExtResource("2_4r855")
+metadata/_custom_type_script = "uid://ckdrhbpqe3a7u"

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dqractft28uhp"]
+
+[ext_resource type="Script" uid="uid://mg886txrglb1" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://isjsjtroko4w" path="res://Scripts/path.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b0xfsp3kvkafe" path="res://Scenes/enemy.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://bwa0sg034arwg" path="res://Scenes/tower.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://b7ndnwxo0esg5" path="res://Scenes/rubble.tscn" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://csgkw2hp3faga" path="res://Art/map.template.png" id="5_6bp64"]
+[ext_resource type="Script" uid="uid://cqxsg0es10r1m" path="res://Scripts/grid.gd" id="5_21xkr"]
+[ext_resource type="PackedScene" uid="uid://dw1vxbh3mnvpw" path="res://Scenes/main_ui.tscn" id="5_ynf5e"]
+[ext_resource type="Script" uid="uid://cf1gy62r8v2n8" path="res://Resouce Templates/WeaponData.gd" id="6_d1ilt"]
+[ext_resource type="Resource" uid="uid://djq6x5hp35qvg" path="res://Resources/Weapon_Pelter.tres" id="7_6iyac"]
+[ext_resource type="Texture2D" uid="uid://dwvwgkd4mht7o" path="res://Art/Castle.png" id="8_344ge"]
+[ext_resource type="Script" uid="uid://ckdrhbpqe3a7u" path="res://ArmorData.gd" id="8_fdnlq"]
+[ext_resource type="Resource" uid="uid://w2lb3oft5ltl" path="res://Resources/Weapon_Boomer.tres" id="8_wsu2k"]
+[ext_resource type="Resource" uid="uid://cwlmuw0hj2wm5" path="res://Resources/Armor_Basic.tres" id="9_jkdf5"]
+[ext_resource type="Resource" uid="uid://0l7027kbd378" path="res://Resources/Armor_Beefy.tres" id="10_jkdf5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21xkr"]
+
+[sub_resource type="Curve2D" id="Curve2D_8gbba"]
+
+[node name="main" type="Node2D" unique_id=81547439]
+script = ExtResource("1_jjgbg")
+enemy_scene = ExtResource("3_8gbba")
+tower_scene = ExtResource("4_jjvhh")
+rubble_scene = ExtResource("4_kry3j")
+ui_scene = ExtResource("5_ynf5e")
+weapon_catalog = Array[ExtResource("6_d1ilt")]([ExtResource("7_6iyac"), ExtResource("8_wsu2k")])
+armor_catalog = Array[ExtResource("8_fdnlq")]([ExtResource("9_jkdf5"), ExtResource("10_jkdf5")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=882325935]
+texture_filter = 1
+position = Vector2(425, 199.99998)
+scale = Vector2(50, 50)
+texture = ExtResource("5_6bp64")
+
+[node name="Grid" type="Node2D" parent="." unique_id=392867862]
+script = ExtResource("5_21xkr")
+grid_color = Color(0.24760652, 2.0064506e-06, 1.0528602e-06, 1)
+
+[node name="Area2D" type="Area2D" parent="Grid" unique_id=1452081469]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grid/Area2D" unique_id=815769496]
+shape = SubResource("RectangleShape2D_21xkr")
+
+[node name="Path" type="Node2D" parent="." unique_id=1262744103]
+script = ExtResource("2_8gbba")
+
+[node name="Line2D" type="Line2D" parent="Path" unique_id=496390383]
+visible = false
+
+[node name="Path2D" type="Path2D" parent="Path" unique_id=794561615]
+curve = SubResource("Curve2D_8gbba")
+
+[node name="MainLabel" type="Label" parent="." unique_id=1887766465]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 48
+text = "test"
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=384140908]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1200.0
+offset_right = 1282.0
+offset_bottom = 67.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "$$$"
+horizontal_alignment = 2
+
+[node name="Castle" type="Sprite2D" parent="." unique_id=544679766]
+position = Vector2(849.9999, 296)
+scale = Vector2(1.796875, 1.734375)
+texture = ExtResource("8_344ge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=611783057]
+
+[node name="MainUI" parent="CanvasLayer" unique_id=1417162993 instance=ExtResource("5_ynf5e")]
+
+[connection signal="input_event" from="Grid/Area2D" to="." method="_on_area_2d_input_event"]

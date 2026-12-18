@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dw1vxbh3mnvpw"]
+
+[ext_resource type="Script" uid="uid://du4bo1h3kgrwk" path="res://Scripts/main_ui.gd" id="1_tbbry"]
+[ext_resource type="Texture2D" uid="uid://dve6lq6avvih0" path="res://Art/UIFrame2.png" id="2_7okpu"]
+[ext_resource type="Texture2D" uid="uid://d24upym6ns6cr" path="res://Art/gun_01.png" id="2_f28it"]
+[ext_resource type="Texture2D" uid="uid://cjsvjlusv4f4e" path="res://Art/gun_02.png" id="3_dcbcb"]
+
+[node name="MainUI" type="Control" unique_id=1417162993]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tbbry")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1167159028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer" unique_id=920600359]
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+texture = ExtResource("2_7okpu")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/NinePatchRect" unique_id=1778050382]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_right = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/NinePatchRect/MarginContainer" unique_id=1230670740]
+layout_mode = 2
+offset_transform_position = Vector2(10, 10)
+theme_override_constants/separation = 4
+
+[node name="RebuildButton" type="Button" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1104621931]
+custom_minimum_size = Vector2(130, 65)
+layout_mode = 2
+size_flags_vertical = 4
+flat = true
+alignment = 2
+expand_icon = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/RebuildButton" unique_id=1467439900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_7okpu")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Label" type="Label" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/RebuildButton/NinePatchRect" unique_id=1546309491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Rebuild"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer" unique_id=157409516]
+layout_mode = 2
+columns = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer" unique_id=1742442190]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("2_7okpu")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer/Button" unique_id=1217843592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.855, 0.855)
+texture = ExtResource("2_f28it")
+expand_mode = 3
+
+[node name="Button2" type="Button" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer" unique_id=1950511433]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("2_7okpu")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer/Button2" unique_id=634131680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.855, 0.855)
+texture = ExtResource("3_dcbcb")
+expand_mode = 3
+
+[node name="CloseButton" type="Button" parent="HBoxContainer" unique_id=1187688062]
+layout_mode = 2
+size_flags_horizontal = 3
+flat = true
+
+[connection signal="button_up" from="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/RebuildButton" to="." method="_on_button_button_up" binds= [0]]
+[connection signal="button_up" from="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer/Button" to="." method="_on_button_button_up" binds= [1]]
+[connection signal="button_up" from="HBoxContainer/NinePatchRect/MarginContainer/VBoxContainer/GridContainer/Button2" to="." method="_on_button_button_up" binds= [2]]
+[connection signal="button_up" from="HBoxContainer/CloseButton" to="." method="_on_scrnbtn_button_up"]

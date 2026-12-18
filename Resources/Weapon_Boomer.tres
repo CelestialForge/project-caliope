@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://w2lb3oft5ltl"]
+
+[ext_resource type="Script" uid="uid://cf1gy62r8v2n8" path="res://Resouce Templates/WeaponData.gd" id="1_nvsw7"]
+[ext_resource type="Texture2D" uid="uid://cjsvjlusv4f4e" path="res://Art/gun_02.png" id="2_13jxf"]
+
+[resource]
+script = ExtResource("1_nvsw7")
+display_name = "Boomer"
+sprite = ExtResource("2_13jxf")
+production_cost = 10
+target_damage = 5
+reload_delay = 1.5
+metadata/_custom_type_script = "uid://cf1gy62r8v2n8"

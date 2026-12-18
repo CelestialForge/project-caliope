@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://djq6x5hp35qvg"]
+
+[ext_resource type="Script" uid="uid://cf1gy62r8v2n8" path="res://Resouce Templates/WeaponData.gd" id="1_plvvs"]
+[ext_resource type="Texture2D" uid="uid://d24upym6ns6cr" path="res://Art/gun_01.png" id="2_3cn5a"]
+
+[resource]
+script = ExtResource("1_plvvs")
+display_name = "Pelter"
+sprite = ExtResource("2_3cn5a")
+reload_delay = 0.25
+metadata/_custom_type_script = "uid://cf1gy62r8v2n8"

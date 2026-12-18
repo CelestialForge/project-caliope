@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b0xfsp3kvkafe"]
+
+[ext_resource type="Script" uid="uid://b27nlvh376318" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://brat3t3h25oxi" path="res://Art/icon.svg" id="1_hghv2"]
+[ext_resource type="PackedScene" uid="uid://m1o0f8n4retf" path="res://Scenes/health.tscn" id="3_afpow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j1m5"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1f0kj"]
+size = Vector2(128, 128)
+
+[node name="Enemy" type="PathFollow2D" unique_id=2044034259 groups=["Enemy"]]
+loop = false
+script = ExtResource("1_1f0kj")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1915368214 groups=["Enemy"]]
+scale = Vector2(0.3, 0.3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=885774499]
+shape = SubResource("RectangleShape2D_3j1m5")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=849233993]
+texture = ExtResource("1_hghv2")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=2001526955]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=729225744]
+shape = SubResource("RectangleShape2D_1f0kj")
+
+[node name="Health" parent="CharacterBody2D" unique_id=349398375 instance=ExtResource("3_afpow")]
+
+[connection signal="input_event" from="CharacterBody2D/Area2D" to="." method="_on_area_2d_input_event"]

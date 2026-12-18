@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bwa0sg034arwg"]
+
+[ext_resource type="Texture2D" uid="uid://cb2no4dygydpu" path="res://Art/base_green.png" id="1_ndpwd"]
+[ext_resource type="Script" uid="uid://dvu51sb3078vr" path="res://Scripts/tower.gd" id="1_ou3m2"]
+[ext_resource type="PackedScene" uid="uid://m1o0f8n4retf" path="res://Scenes/health.tscn" id="2_mh5eo"]
+[ext_resource type="PackedScene" uid="uid://wgvolm4ovw7a" path="res://Scenes/weapon.tscn" id="7_oh166"]
+
+[node name="Tower" type="CharacterBody2D" unique_id=1623038866 groups=["Tower"]]
+top_level = true
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_ou3m2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1501455247]
+texture = ExtResource("1_ndpwd")
+
+[node name="Weapon" parent="." unique_id=486704647 instance=ExtResource("7_oh166")]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Armor" parent="." unique_id=349398375 instance=ExtResource("2_mh5eo")]
+scale = Vector2(0.99999994, 0.99999994)

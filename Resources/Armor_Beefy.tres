@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3 uid="uid://0l7027kbd378"]
+
+[ext_resource type="Script" uid="uid://ckdrhbpqe3a7u" path="res://ArmorData.gd" id="1_p1xia"]
+[ext_resource type="Texture2D" uid="uid://b5gb2fut6l3hx" path="res://Art/base_green_beefy.png" id="2_nthln"]
+
+[resource]
+script = ExtResource("1_p1xia")
+display_name = "Beefy"
+sprite = ExtResource("2_nthln")
+max_hp = 30
+production_cost = 10
+metadata/_custom_type_script = "uid://ckdrhbpqe3a7u"
