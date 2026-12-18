@@ -9,5 +9,6 @@ display_name = "Boomer"
 sprite = ExtResource("2_13jxf")
 production_cost = 10
 target_damage = 5
+shot_cost = 3
 reload_delay = 1.5
 metadata/_custom_type_script = "uid://cf1gy62r8v2n8"
